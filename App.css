@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+* { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; }
+
+body { background-color: #f8fafc; color: #1e293b; }
+
+.layout-root {
+  min-height: 100vh;
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+              url('https://img.freepik.com/free-photo/brown-wooden-flooring-textured-background_53876-14307.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 30px; background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05);
+  position: sticky; top: 0; z-index: 1000;
+}
+
+.nav-side { flex: 1; display: flex; align-items: center; }
+.nav-center { flex: 1; display: flex; justify-content: center; }
+
+.btn-voltar-premium {
+  background: #1e293b; color: white; border: none; padding: 8px 18px;
+  border-radius: 50px; font-weight: 800; font-size: 12px; cursor: pointer;
+}
+
+.main-grid {
+  display: grid; grid-template-columns: 350px 1fr; gap: 20px;
+  padding: 20px; max-width: 1500px; margin: 0 auto; width: 100%;
+}
+
+.card-form-tall {
+  background: white; padding: 25px; border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05); position: sticky; top: 90px;
+}
+
+.field { margin-bottom: 15px; }
+.field label { display: block; font-size: 11px; font-weight: 800; color: #94a3b8; margin-bottom: 5px; }
+.field input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; outline: none; font-weight: 600; }
+
+/* --- AQUI ESTÁ O SEGREDO DO ALINHAMENTO --- */
+.linha-mestra {
+  display: grid !important;
+  grid-template-columns: 1fr 60px 95px 95px 105px 85px !important;
+  gap: 10px; align-items: center; padding: 12px 15px;
+  border-bottom: 1px solid #f1f5f9; background: white;
+}
+
+.cabecalho-mestre {
+  background: #f1f5f9 !important; font-weight: 800 !important;
+  color: #64748b !important; font-size: 10px !important; text-transform: uppercase;
+}
+
+.coluna-central { text-align: center; display: flex; justify-content: center; }
+
+.badge-gray {
+  background: #f1f5f9; color: #475569; padding: 4px 8px;
+  border-radius: 6px; font-weight: 800; font-size: 12px;
+}
+
+.botao-acao-mini {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e2e8f0;
+  background: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+.search-input-main {
+  width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;
+  background: #f8fafc; outline: none;
+}
+
+@media (max-width: 1000px) {
+  .col-custo, .col-total { display: none !important; }
+  .linha-mestra { grid-template-columns: 1fr 60px 100px 85px !important; }
+  .main-grid { grid-template-columns: 1fr; }
+}
